@@ -1,0 +1,1 @@
+self.addEventListener('push',event=>{let body='มีข้อความใหม่';try{if(event.data)body=event.data.text().slice(0,200)}catch{}event.waitUntil(self.registration.showNotification('VIWAT',{body,icon:'./icon.svg'}))});self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(clients.openWindow(self.registration.scope))});
